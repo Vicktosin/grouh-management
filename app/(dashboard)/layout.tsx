@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <NotificationProvider>
       <div className="flex min-h-screen">
         <Sidebar roleTitle={roleTitle} roleLevel={roleLevel} newTaskCount={newTaskCount} clockedInAt={clockedInAt} />
-        <main className="flex-1 ml-56 min-h-screen" style={{ background: "var(--background)" }}>
+        <main className="flex-1 min-w-0 md:ml-56 pt-14 md:pt-0 min-h-screen" style={{ background: "var(--background)" }}>
           {children}
         </main>
       </div>
