@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -226,6 +226,7 @@ function TaskCard({
   return (
     <>
       <div
+        data-task-id={task.id}
         className="rounded-xl p-3 mb-2 cursor-pointer transition-all"
         style={{
           background: "var(--surface)",
@@ -515,6 +516,23 @@ export function TaskBoard({
 }) {
   const [tasks, setTasks] = useState<BoardTask[]>(initialTasks);
   const [view, setView] = useState<"mine" | "team">("mine");
+
+  // Answering an urgent alert opens /tasks?incomingTask=<id>: bring that
+  // task's card into view, highlight it and open it.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("incomingTask");
+    if (!id) return;
+    const timer = window.setTimeout(() => {
+      const card = document.querySelector<HTMLElement>(`[data-task-id="${CSS.escape(id)}"]`);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.style.outline = "3px solid #e34b4b";
+      card.style.outlineOffset = "2px";
+      card.click();
+      window.setTimeout(() => { card.style.outline = ""; card.style.outlineOffset = ""; }, 6000);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, []);
   const [loading, setLoading] = useState(false);
   const [addingToColumn, setAddingToColumn] = useState<ColumnId | null>(null);
 

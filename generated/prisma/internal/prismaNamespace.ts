@@ -413,6 +413,8 @@ export const ModelName = {
   DriveFile: 'DriveFile',
   FollowUpLog: 'FollowUpLog',
   Notification: 'Notification',
+  PushSubscription: 'PushSubscription',
+  FcmDevice: 'FcmDevice',
   DriveFileTask: 'DriveFileTask',
   Campaign: 'Campaign',
   MarketingChannel: 'MarketingChannel',
@@ -423,7 +425,8 @@ export const ModelName = {
   PostMention: 'PostMention',
   DevFocusItem: 'DevFocusItem',
   SoftwareTool: 'SoftwareTool',
-  ProductIdea: 'ProductIdea'
+  ProductIdea: 'ProductIdea',
+  Banner: 'Banner'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "company" | "role" | "staffMember" | "task" | "kPI" | "kPIReport" | "timeEntry" | "lead" | "leadInteraction" | "leadScreenshot" | "contentCalendar" | "contentSlot" | "driveFolder" | "driveFile" | "followUpLog" | "notification" | "driveFileTask" | "campaign" | "marketingChannel" | "campaignChannel" | "channelPerformance" | "marketingStrategy" | "companyPost" | "postMention" | "devFocusItem" | "softwareTool" | "productIdea"
+    modelProps: "company" | "role" | "staffMember" | "task" | "kPI" | "kPIReport" | "timeEntry" | "lead" | "leadInteraction" | "leadScreenshot" | "contentCalendar" | "contentSlot" | "driveFolder" | "driveFile" | "followUpLog" | "notification" | "pushSubscription" | "fcmDevice" | "driveFileTask" | "campaign" | "marketingChannel" | "campaignChannel" | "channelPerformance" | "marketingStrategy" | "companyPost" | "postMention" | "devFocusItem" | "softwareTool" | "productIdea" | "banner"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1627,6 +1630,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PushSubscription: {
+      payload: Prisma.$PushSubscriptionPayload<ExtArgs>
+      fields: Prisma.PushSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PushSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PushSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PushSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.PushSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.PushSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.PushSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PushSubscriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PushSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.PushSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PushSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PushSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PushSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PushSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PushSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePushSubscription>
+        }
+        groupBy: {
+          args: Prisma.PushSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PushSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    FcmDevice: {
+      payload: Prisma.$FcmDevicePayload<ExtArgs>
+      fields: Prisma.FcmDeviceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FcmDeviceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FcmDeviceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        findFirst: {
+          args: Prisma.FcmDeviceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FcmDeviceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        findMany: {
+          args: Prisma.FcmDeviceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>[]
+        }
+        create: {
+          args: Prisma.FcmDeviceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        createMany: {
+          args: Prisma.FcmDeviceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FcmDeviceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>[]
+        }
+        delete: {
+          args: Prisma.FcmDeviceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        update: {
+          args: Prisma.FcmDeviceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        deleteMany: {
+          args: Prisma.FcmDeviceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FcmDeviceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FcmDeviceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>[]
+        }
+        upsert: {
+          args: Prisma.FcmDeviceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FcmDevicePayload>
+        }
+        aggregate: {
+          args: Prisma.FcmDeviceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFcmDevice>
+        }
+        groupBy: {
+          args: Prisma.FcmDeviceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FcmDeviceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FcmDeviceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FcmDeviceCountAggregateOutputType> | number
+        }
+      }
+    }
     DriveFileTask: {
       payload: Prisma.$DriveFileTaskPayload<ExtArgs>
       fields: Prisma.DriveFileTaskFieldRefs
@@ -2441,6 +2592,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Banner: {
+      payload: Prisma.$BannerPayload<ExtArgs>
+      fields: Prisma.BannerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BannerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BannerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        findFirst: {
+          args: Prisma.BannerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BannerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        findMany: {
+          args: Prisma.BannerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>[]
+        }
+        create: {
+          args: Prisma.BannerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        createMany: {
+          args: Prisma.BannerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BannerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>[]
+        }
+        delete: {
+          args: Prisma.BannerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        update: {
+          args: Prisma.BannerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        deleteMany: {
+          args: Prisma.BannerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BannerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BannerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>[]
+        }
+        upsert: {
+          args: Prisma.BannerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BannerPayload>
+        }
+        aggregate: {
+          args: Prisma.BannerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBanner>
+        }
+        groupBy: {
+          args: Prisma.BannerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BannerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BannerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BannerCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2537,6 +2762,12 @@ export const TaskScalarFieldEnum = {
   dueDate: 'dueDate',
   status: 'status',
   priority: 'priority',
+  urgentAlert: 'urgentAlert',
+  alarmAt: 'alarmAt',
+  alarmClaimedAt: 'alarmClaimedAt',
+  alarmSentAt: 'alarmSentAt',
+  alarmAttempts: 'alarmAttempts',
+  alarmFailedAt: 'alarmFailedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2716,6 +2947,31 @@ export const NotificationScalarFieldEnum = {
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  isAndroid: 'isAndroid',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const FcmDeviceScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  token: 'token',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FcmDeviceScalarFieldEnum = (typeof FcmDeviceScalarFieldEnum)[keyof typeof FcmDeviceScalarFieldEnum]
+
+
 export const DriveFileTaskScalarFieldEnum = {
   fileId: 'fileId',
   taskId: 'taskId'
@@ -2863,6 +3119,24 @@ export const ProductIdeaScalarFieldEnum = {
 } as const
 
 export type ProductIdeaScalarFieldEnum = (typeof ProductIdeaScalarFieldEnum)[keyof typeof ProductIdeaScalarFieldEnum]
+
+
+export const BannerScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  title: 'title',
+  imageUrl: 'imageUrl',
+  linkUrl: 'linkUrl',
+  targetPage: 'targetPage',
+  isActive: 'isActive',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BannerScalarFieldEnum = (typeof BannerScalarFieldEnum)[keyof typeof BannerScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3155,6 +3429,8 @@ export type GlobalOmitConfig = {
   driveFile?: Prisma.DriveFileOmit
   followUpLog?: Prisma.FollowUpLogOmit
   notification?: Prisma.NotificationOmit
+  pushSubscription?: Prisma.PushSubscriptionOmit
+  fcmDevice?: Prisma.FcmDeviceOmit
   driveFileTask?: Prisma.DriveFileTaskOmit
   campaign?: Prisma.CampaignOmit
   marketingChannel?: Prisma.MarketingChannelOmit
@@ -3166,6 +3442,7 @@ export type GlobalOmitConfig = {
   devFocusItem?: Prisma.DevFocusItemOmit
   softwareTool?: Prisma.SoftwareToolOmit
   productIdea?: Prisma.ProductIdeaOmit
+  banner?: Prisma.BannerOmit
 }
 
 /* Types for Logging */

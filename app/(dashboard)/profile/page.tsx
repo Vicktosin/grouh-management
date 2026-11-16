@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/utils";
+import { PushAlertSettings } from "@/components/notifications/push-alert-settings";
 
 export default async function ProfilePage() {
   const supabase = await createClient();
@@ -61,6 +62,8 @@ export default async function ProfilePage() {
           {staff.role?.parent && <Field label="Reports to" value={staff.role.parent.title} />}
         </div>
       </div>
+
+      <PushAlertSettings />
 
       {/* Role description */}
       {staff.role && (

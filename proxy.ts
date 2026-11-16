@@ -43,5 +43,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|public/).*)"],
+  // Not behind login: Next's assets, the PWA files (phones must load the
+  // manifest, service worker and icons to install the app), Android's
+  // app-link file (.well-known) and the alarm scheduler (it checks
+  // CRON_SECRET itself).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icon-192.png|icon-512.png|icon.svg|\\.well-known/|api/cron/).*)"],
 };

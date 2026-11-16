@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { startUrgentRingtone, stopUrgentRingtone } from "@/lib/urgent-audio";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -101,30 +103,36 @@ function Toast({ notif, onDismiss }: { notif: Notif; onDismiss: () => void }) {
 
 // ─── Critical modal ───────────────────────────────────────────────────────────
 
-function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: () => void }) {
+export function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: () => void }) {
+  const router = useRouter();
   const [visible, setVisible] = useState(false);
 
-  useEffect(() => { setTimeout(() => setVisible(true), 20); }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 20);
+    startUrgentRingtone();
+    if ("vibrate" in navigator) navigator.vibrate([500, 180, 500, 180, 900]);
+    return () => { clearTimeout(timer); stopUrgentRingtone(); };
+  }, []);
 
   function dismiss() { setVisible(false); setTimeout(onDismiss, 300); }
 
   return (
     <div style={{
       position: "fixed", inset: 0, zIndex: 9998,
-      background: `rgba(0,0,0,${visible ? 0.65 : 0})`,
+      background: `rgba(5,8,24,${visible ? 0.94 : 0})`,
       transition: "background 0.3s",
       display: "flex", alignItems: "center", justifyContent: "center",
     }}>
       <div style={{
-        transform: visible ? "scale(1)" : "scale(0.85)",
+        transform: visible ? "scale(1)" : "scale(0.92)",
         opacity: visible ? 1 : 0,
         transition: "transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease",
-        background: "var(--surface)",
-        border: "2px solid #e05252",
-        borderRadius: 20,
-        padding: "36px 32px",
-        maxWidth: 440,
-        width: "90vw",
+        background: "linear-gradient(155deg, #202947, #0c1224 75%)",
+        border: "1px solid rgba(255,255,255,0.14)",
+        borderRadius: 32,
+        padding: "44px 28px 34px",
+        maxWidth: 420,
+        width: "min(90vw, 420px)",
         textAlign: "center",
         boxShadow: "0 20px 60px rgba(224,82,82,0.3)",
       }}>
@@ -140,13 +148,41 @@ function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: () => vo
           </button>
           {notif.relatedId && (
             <button
-              onClick={() => { window.location.href = "/tasks"; dismiss(); }}
+              onClick={() => { router.push("/tasks"); dismiss(); }}
               style={{ padding: "10px 24px", borderRadius: 10, border: "none", background: "#e05252", color: "white", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
             >
               View Task
             </button>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function IncomingCallModal({ notif, onDismiss }: { notif: Notif; onDismiss: () => void }) {
+  const router = useRouter();
+  // Rings and vibrates like a call until answered or dismissed.
+  useEffect(() => {
+    startUrgentRingtone();
+    const vibrate = () => { if ("vibrate" in navigator) navigator.vibrate([500, 180, 500, 180, 900]); };
+    vibrate();
+    const repeat = window.setInterval(vibrate, 2600);
+    return () => { window.clearInterval(repeat); stopUrgentRingtone(); };
+  }, []);
+  const taskUrl = notif.relatedId ? `/tasks?incomingTask=${encodeURIComponent(notif.relatedId)}` : "/tasks";
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(5,8,24,0.96)", display: "grid", placeItems: "center", padding: 24 }}>
+      <div style={{ width: "min(100%, 400px)", textAlign: "center", color: "white", padding: "48px 24px", borderRadius: 32, background: "linear-gradient(155deg,#202947,#0c1224 75%)", boxShadow: "0 24px 90px rgba(0,0,0,.65)" }}>
+        <div style={{ width: 96, height: 96, borderRadius: "50%", margin: "0 auto 24px", display: "grid", placeItems: "center", background: "rgba(255,255,255,.12)", fontSize: 42, animation: "urgent-pulse 1.4s ease-in-out infinite" }}>☎</div>
+        <p style={{ fontSize: 12, letterSpacing: 2, opacity: .65, textTransform: "uppercase", marginBottom: 12 }}>Incoming urgent task</p>
+        <p style={{ fontSize: 25, fontWeight: 800, marginBottom: 10 }}>{notif.title}</p>
+        <p style={{ fontSize: 15, lineHeight: 1.6, opacity: .8, marginBottom: 40 }}>{notif.message}</p>
+        <div style={{ display: "flex", justifyContent: "center", gap: 48 }}>
+          <button aria-label="Dismiss alert" onClick={() => { stopUrgentRingtone(); onDismiss(); }} style={{ width: 76, height: 76, border: 0, borderRadius: "50%", background: "#e34b4b", color: "white", fontSize: 28, cursor: "pointer" }}>✕</button>
+          <button aria-label="Answer and view task" onClick={() => { stopUrgentRingtone(); router.push(taskUrl); onDismiss(); }} style={{ width: 76, height: 76, border: 0, borderRadius: "50%", background: "#35b86b", color: "white", fontSize: 28, cursor: "pointer" }}>☎</button>
+        </div>
+        <p style={{ display: "flex", justifyContent: "center", gap: 56, marginTop: 12, fontSize: 12, opacity: .65 }}><span>Dismiss</span><span>Answer</span></p>
       </div>
     </div>
   );
@@ -263,7 +299,13 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
         ? fresh.filter((n) => !n.isRead && n.urgency !== "low")
         : fresh.filter((n) => !n.isRead);
 
-      const criticals = toToast.filter((n) => n.urgency === "critical");
+      // In the Android app with native alerts on, urgent tasks ring through
+      // its own incoming-task screen; don't show them a second time here.
+      const native = (window as Window & { GrouhAndroid?: { nativeAlerts?: () => boolean; syncAlarms?: () => void } }).GrouhAndroid;
+      const nativeRings = Boolean(native?.nativeAlerts?.());
+      // A new urgent alert: have the app fetch its alarms now (rings if due).
+      if (nativeRings && toToast.some((n) => n.type === "task_alarm")) native?.syncAlarms?.();
+      const criticals = toToast.filter((n) => n.urgency === "critical" && !(nativeRings && n.type === "task_alarm"));
       const normals   = toToast.filter((n) => n.urgency !== "critical");
 
       if (criticals.length > 0) setCriticalQueue((q) => [...q, ...criticals]);
@@ -271,7 +313,23 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
     } catch {}
   }
 
+
+  // An urgent alert arrived while this page is open (the Android app or the
+  // service worker hands it over instead of a system notification): show
+  // the incoming-task alert now rather than at the next 30s poll.
   useEffect(() => {
+    const now = () => void fetchNotifications(false);
+    const fromWorker = (event: MessageEvent) => { if (event.data?.type === "grouh-urgent-task") now(); };
+    window.addEventListener("grouh-urgent-task", now);
+    navigator.serviceWorker?.addEventListener("message", fromWorker);
+    return () => {
+      window.removeEventListener("grouh-urgent-task", now);
+      navigator.serviceWorker?.removeEventListener("message", fromWorker);
+    };
+  }, []);
+
+  useEffect(() => {
+    if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     // Run overdue/due-soon check on mount
     if (!didInitialCheck.current) {
       didInitialCheck.current = true;
@@ -322,7 +380,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
 
       {/* Critical modal */}
       {currentCritical && (
-        <CriticalModal
+        <IncomingCallModal
           notif={currentCritical}
           onDismiss={() => {
             markRead(currentCritical.id);

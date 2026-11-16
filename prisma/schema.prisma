@@ -66,6 +66,8 @@ model StaffMember {
   uploadedFiles    DriveFile[]        @relation("DriveFileUploader")
   createdFolders   DriveFolder[]      @relation("DriveFolderCreator")
   notifications    Notification[]
+  pushSubscriptions PushSubscription[]
+  fcmDevices       FcmDevice[]
   followUpLogs     FollowUpLog[]      @relation("FollowUpLogs")
   devFocusItems    DevFocusItem[]
   productIdeas     ProductIdea[]
@@ -85,6 +87,14 @@ model Task {
   dueDate     DateTime?
   status      String    @default("pending")
   priority    String    @default("medium")
+  urgentAlert Boolean   @default(false)
+  alarmAt     DateTime?
+  alarmClaimedAt DateTime?
+  alarmSentAt DateTime?
+  // Delivery tries for the current alarm; it stops (alarmFailedAt) after
+  // lib/task-alarm MAX_ALARM_ATTEMPTS tries reach no device.
+  alarmAttempts Int      @default(0)
+  alarmFailedAt DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
@@ -269,6 +279,31 @@ model Notification {
   staff StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
 }
 
+model PushSubscription {
+  id        String   @id @default(cuid())
+  staffId   String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  // Subscribed from an Android browser: skipped when this staff member has
+  // the Android app (FcmDevice), so the phone doesn't ring twice.
+  isAndroid Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  staff StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+}
+
+model FcmDevice {
+  id        String   @id @default(cuid())
+  staffId   String
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  staff StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+}
+
 model DriveFileTask {
   fileId String
   taskId String
@@ -417,4 +452,19 @@ model ProductIdea {
   updatedAt     DateTime @updatedAt
 
   createdBy StaffMember @relation(fields: [createdById], references: [id])
+}
+
+model Banner {
+  id          String    @id @default(cuid())
+  companyId   String
+  title       String
+  imageUrl    String    // public URL (Supabase Storage, Google Drive, etc.)
+  linkUrl     String?   // optional click-through destination
+  targetPage  String    @default("all") // all, dashboard, marketing, crm, etc.
+  isActive    Boolean   @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 }

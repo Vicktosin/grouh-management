@@ -20,8 +20,18 @@ export type TaskModel = runtime.Types.Result.DefaultSelection<Prisma.$TaskPayloa
 
 export type AggregateTask = {
   _count: TaskCountAggregateOutputType | null
+  _avg: TaskAvgAggregateOutputType | null
+  _sum: TaskSumAggregateOutputType | null
   _min: TaskMinAggregateOutputType | null
   _max: TaskMaxAggregateOutputType | null
+}
+
+export type TaskAvgAggregateOutputType = {
+  alarmAttempts: number | null
+}
+
+export type TaskSumAggregateOutputType = {
+  alarmAttempts: number | null
 }
 
 export type TaskMinAggregateOutputType = {
@@ -34,6 +44,12 @@ export type TaskMinAggregateOutputType = {
   dueDate: Date | null
   status: string | null
   priority: string | null
+  urgentAlert: boolean | null
+  alarmAt: Date | null
+  alarmClaimedAt: Date | null
+  alarmSentAt: Date | null
+  alarmAttempts: number | null
+  alarmFailedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +64,12 @@ export type TaskMaxAggregateOutputType = {
   dueDate: Date | null
   status: string | null
   priority: string | null
+  urgentAlert: boolean | null
+  alarmAt: Date | null
+  alarmClaimedAt: Date | null
+  alarmSentAt: Date | null
+  alarmAttempts: number | null
+  alarmFailedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,11 +84,25 @@ export type TaskCountAggregateOutputType = {
   dueDate: number
   status: number
   priority: number
+  urgentAlert: number
+  alarmAt: number
+  alarmClaimedAt: number
+  alarmSentAt: number
+  alarmAttempts: number
+  alarmFailedAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type TaskAvgAggregateInputType = {
+  alarmAttempts?: true
+}
+
+export type TaskSumAggregateInputType = {
+  alarmAttempts?: true
+}
 
 export type TaskMinAggregateInputType = {
   id?: true
@@ -78,6 +114,12 @@ export type TaskMinAggregateInputType = {
   dueDate?: true
   status?: true
   priority?: true
+  urgentAlert?: true
+  alarmAt?: true
+  alarmClaimedAt?: true
+  alarmSentAt?: true
+  alarmAttempts?: true
+  alarmFailedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +134,12 @@ export type TaskMaxAggregateInputType = {
   dueDate?: true
   status?: true
   priority?: true
+  urgentAlert?: true
+  alarmAt?: true
+  alarmClaimedAt?: true
+  alarmSentAt?: true
+  alarmAttempts?: true
+  alarmFailedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +154,12 @@ export type TaskCountAggregateInputType = {
   dueDate?: true
   status?: true
   priority?: true
+  urgentAlert?: true
+  alarmAt?: true
+  alarmClaimedAt?: true
+  alarmSentAt?: true
+  alarmAttempts?: true
+  alarmFailedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -149,6 +203,18 @@ export type TaskAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: TaskAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: TaskSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: TaskMinAggregateInputType
@@ -179,6 +245,8 @@ export type TaskGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: TaskCountAggregateInputType | true
+  _avg?: TaskAvgAggregateInputType
+  _sum?: TaskSumAggregateInputType
   _min?: TaskMinAggregateInputType
   _max?: TaskMaxAggregateInputType
 }
@@ -193,9 +261,17 @@ export type TaskGroupByOutputType = {
   dueDate: Date | null
   status: string
   priority: string
+  urgentAlert: boolean
+  alarmAt: Date | null
+  alarmClaimedAt: Date | null
+  alarmSentAt: Date | null
+  alarmAttempts: number
+  alarmFailedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: TaskCountAggregateOutputType | null
+  _avg: TaskAvgAggregateOutputType | null
+  _sum: TaskSumAggregateOutputType | null
   _min: TaskMinAggregateOutputType | null
   _max: TaskMaxAggregateOutputType | null
 }
@@ -228,6 +304,12 @@ export type TaskWhereInput = {
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.StringFilter<"Task"> | string
+  urgentAlert?: Prisma.BoolFilter<"Task"> | boolean
+  alarmAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmClaimedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmSentAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmAttempts?: Prisma.IntFilter<"Task"> | number
+  alarmFailedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -246,6 +328,12 @@ export type TaskOrderByWithRelationInput = {
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   priority?: Prisma.SortOrder
+  urgentAlert?: Prisma.SortOrder
+  alarmAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmClaimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmAttempts?: Prisma.SortOrder
+  alarmFailedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
@@ -267,6 +355,12 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.StringFilter<"Task"> | string
+  urgentAlert?: Prisma.BoolFilter<"Task"> | boolean
+  alarmAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmClaimedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmSentAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmAttempts?: Prisma.IntFilter<"Task"> | number
+  alarmFailedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -285,11 +379,19 @@ export type TaskOrderByWithAggregationInput = {
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   priority?: Prisma.SortOrder
+  urgentAlert?: Prisma.SortOrder
+  alarmAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmClaimedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  alarmAttempts?: Prisma.SortOrder
+  alarmFailedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TaskCountOrderByAggregateInput
+  _avg?: Prisma.TaskAvgOrderByAggregateInput
   _max?: Prisma.TaskMaxOrderByAggregateInput
   _min?: Prisma.TaskMinOrderByAggregateInput
+  _sum?: Prisma.TaskSumOrderByAggregateInput
 }
 
 export type TaskScalarWhereWithAggregatesInput = {
@@ -305,6 +407,12 @@ export type TaskScalarWhereWithAggregatesInput = {
   dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   status?: Prisma.StringWithAggregatesFilter<"Task"> | string
   priority?: Prisma.StringWithAggregatesFilter<"Task"> | string
+  urgentAlert?: Prisma.BoolWithAggregatesFilter<"Task"> | boolean
+  alarmAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  alarmClaimedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  alarmSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  alarmAttempts?: Prisma.IntWithAggregatesFilter<"Task"> | number
+  alarmFailedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Task"> | Date | string
 }
@@ -316,6 +424,12 @@ export type TaskCreateInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutTasksInput
@@ -334,6 +448,12 @@ export type TaskUncheckedCreateInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedCreateNestedManyWithoutTaskInput
@@ -346,6 +466,12 @@ export type TaskUpdateInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutTasksNestedInput
@@ -364,6 +490,12 @@ export type TaskUncheckedUpdateInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedUpdateManyWithoutTaskNestedInput
@@ -379,6 +511,12 @@ export type TaskCreateManyInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -390,6 +528,12 @@ export type TaskUpdateManyMutationInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -404,6 +548,12 @@ export type TaskUncheckedUpdateManyInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -428,8 +578,18 @@ export type TaskCountOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   priority?: Prisma.SortOrder
+  urgentAlert?: Prisma.SortOrder
+  alarmAt?: Prisma.SortOrder
+  alarmClaimedAt?: Prisma.SortOrder
+  alarmSentAt?: Prisma.SortOrder
+  alarmAttempts?: Prisma.SortOrder
+  alarmFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type TaskAvgOrderByAggregateInput = {
+  alarmAttempts?: Prisma.SortOrder
 }
 
 export type TaskMaxOrderByAggregateInput = {
@@ -442,6 +602,12 @@ export type TaskMaxOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   priority?: Prisma.SortOrder
+  urgentAlert?: Prisma.SortOrder
+  alarmAt?: Prisma.SortOrder
+  alarmClaimedAt?: Prisma.SortOrder
+  alarmSentAt?: Prisma.SortOrder
+  alarmAttempts?: Prisma.SortOrder
+  alarmFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -456,8 +622,18 @@ export type TaskMinOrderByAggregateInput = {
   dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   priority?: Prisma.SortOrder
+  urgentAlert?: Prisma.SortOrder
+  alarmAt?: Prisma.SortOrder
+  alarmClaimedAt?: Prisma.SortOrder
+  alarmSentAt?: Prisma.SortOrder
+  alarmAttempts?: Prisma.SortOrder
+  alarmFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type TaskSumOrderByAggregateInput = {
+  alarmAttempts?: Prisma.SortOrder
 }
 
 export type TaskScalarRelationFilter = {
@@ -616,6 +792,12 @@ export type TaskCreateWithoutCompanyInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   assignee: Prisma.StaffMemberCreateNestedOneWithoutAssignedTasksInput
@@ -632,6 +814,12 @@ export type TaskUncheckedCreateWithoutCompanyInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedCreateNestedManyWithoutTaskInput
@@ -676,6 +864,12 @@ export type TaskScalarWhereInput = {
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.StringFilter<"Task"> | string
+  urgentAlert?: Prisma.BoolFilter<"Task"> | boolean
+  alarmAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmClaimedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmSentAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  alarmAttempts?: Prisma.IntFilter<"Task"> | number
+  alarmFailedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
 }
@@ -687,6 +881,12 @@ export type TaskCreateWithoutAssigneeInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutTasksInput
@@ -703,6 +903,12 @@ export type TaskUncheckedCreateWithoutAssigneeInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedCreateNestedManyWithoutTaskInput
@@ -725,6 +931,12 @@ export type TaskCreateWithoutCreatorInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutTasksInput
@@ -741,6 +953,12 @@ export type TaskUncheckedCreateWithoutCreatorInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedCreateNestedManyWithoutTaskInput
@@ -795,6 +1013,12 @@ export type TaskCreateWithoutFileLinksInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutTasksInput
@@ -812,6 +1036,12 @@ export type TaskUncheckedCreateWithoutFileLinksInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -839,6 +1069,12 @@ export type TaskUpdateWithoutFileLinksInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutTasksNestedInput
@@ -856,6 +1092,12 @@ export type TaskUncheckedUpdateWithoutFileLinksInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -869,6 +1111,12 @@ export type TaskCreateManyCompanyInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -880,6 +1128,12 @@ export type TaskUpdateWithoutCompanyInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignee?: Prisma.StaffMemberUpdateOneRequiredWithoutAssignedTasksNestedInput
@@ -896,6 +1150,12 @@ export type TaskUncheckedUpdateWithoutCompanyInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedUpdateManyWithoutTaskNestedInput
@@ -910,6 +1170,12 @@ export type TaskUncheckedUpdateManyWithoutCompanyInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -923,6 +1189,12 @@ export type TaskCreateManyAssigneeInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -936,6 +1208,12 @@ export type TaskCreateManyCreatorInput = {
   dueDate?: Date | string | null
   status?: string
   priority?: string
+  urgentAlert?: boolean
+  alarmAt?: Date | string | null
+  alarmClaimedAt?: Date | string | null
+  alarmSentAt?: Date | string | null
+  alarmAttempts?: number
+  alarmFailedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -947,6 +1225,12 @@ export type TaskUpdateWithoutAssigneeInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutTasksNestedInput
@@ -963,6 +1247,12 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedUpdateManyWithoutTaskNestedInput
@@ -977,6 +1267,12 @@ export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -988,6 +1284,12 @@ export type TaskUpdateWithoutCreatorInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutTasksNestedInput
@@ -1004,6 +1306,12 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   fileLinks?: Prisma.DriveFileTaskUncheckedUpdateManyWithoutTaskNestedInput
@@ -1018,6 +1326,12 @@ export type TaskUncheckedUpdateManyWithoutCreatorInput = {
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.StringFieldUpdateOperationsInput | string
+  urgentAlert?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  alarmAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  alarmAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  alarmFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1063,6 +1377,12 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   dueDate?: boolean
   status?: boolean
   priority?: boolean
+  urgentAlert?: boolean
+  alarmAt?: boolean
+  alarmClaimedAt?: boolean
+  alarmSentAt?: boolean
+  alarmAttempts?: boolean
+  alarmFailedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -1082,6 +1402,12 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   dueDate?: boolean
   status?: boolean
   priority?: boolean
+  urgentAlert?: boolean
+  alarmAt?: boolean
+  alarmClaimedAt?: boolean
+  alarmSentAt?: boolean
+  alarmAttempts?: boolean
+  alarmFailedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -1099,6 +1425,12 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   dueDate?: boolean
   status?: boolean
   priority?: boolean
+  urgentAlert?: boolean
+  alarmAt?: boolean
+  alarmClaimedAt?: boolean
+  alarmSentAt?: boolean
+  alarmAttempts?: boolean
+  alarmFailedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -1116,11 +1448,17 @@ export type TaskSelectScalar = {
   dueDate?: boolean
   status?: boolean
   priority?: boolean
+  urgentAlert?: boolean
+  alarmAt?: boolean
+  alarmClaimedAt?: boolean
+  alarmSentAt?: boolean
+  alarmAttempts?: boolean
+  alarmFailedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "title" | "description" | "assigneeId" | "creatorId" | "dueDate" | "status" | "priority" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "title" | "description" | "assigneeId" | "creatorId" | "dueDate" | "status" | "priority" | "urgentAlert" | "alarmAt" | "alarmClaimedAt" | "alarmSentAt" | "alarmAttempts" | "alarmFailedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   assignee?: boolean | Prisma.StaffMemberDefaultArgs<ExtArgs>
@@ -1157,6 +1495,12 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     dueDate: Date | null
     status: string
     priority: string
+    urgentAlert: boolean
+    alarmAt: Date | null
+    alarmClaimedAt: Date | null
+    alarmSentAt: Date | null
+    alarmAttempts: number
+    alarmFailedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["task"]>
@@ -1595,6 +1939,12 @@ export interface TaskFieldRefs {
   readonly dueDate: Prisma.FieldRef<"Task", 'DateTime'>
   readonly status: Prisma.FieldRef<"Task", 'String'>
   readonly priority: Prisma.FieldRef<"Task", 'String'>
+  readonly urgentAlert: Prisma.FieldRef<"Task", 'Boolean'>
+  readonly alarmAt: Prisma.FieldRef<"Task", 'DateTime'>
+  readonly alarmClaimedAt: Prisma.FieldRef<"Task", 'DateTime'>
+  readonly alarmSentAt: Prisma.FieldRef<"Task", 'DateTime'>
+  readonly alarmAttempts: Prisma.FieldRef<"Task", 'Int'>
+  readonly alarmFailedAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Task", 'DateTime'>
 }

@@ -32,6 +32,15 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Android local configuration and signing material
+/android/local.properties
+/android/app/google-services.json
+/android/*.jks
+/android/*.keystore
+/android/app/*.jks
+/android/app/*.keystore
 
 # vercel
 .vercel
@@ -39,3 +48,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/.idea/
+/android-twa/local.properties
+/android-twa/.gradle/
+/android-twa/build/
+/android-twa/app/build/
+/android-twa/*.jks
+/android-twa/*.keystore

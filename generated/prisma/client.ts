@@ -122,6 +122,16 @@ export type FollowUpLog = Prisma.FollowUpLogModel
  */
 export type Notification = Prisma.NotificationModel
 /**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel
+/**
+ * Model FcmDevice
+ * 
+ */
+export type FcmDevice = Prisma.FcmDeviceModel
+/**
  * Model DriveFileTask
  * 
  */
@@ -176,3 +186,8 @@ export type SoftwareTool = Prisma.SoftwareToolModel
  * 
  */
 export type ProductIdea = Prisma.ProductIdeaModel
+/**
+ * Model Banner
+ * 
+ */
+export type Banner = Prisma.BannerModel

@@ -13,6 +13,9 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: "Grouh Management",
   description: "Internal staff management platform",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Grouh", statusBarStyle: "black-translucent" },
+  icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

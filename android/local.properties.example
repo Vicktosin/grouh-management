@@ -1,0 +1,3 @@
+# Copy this to local.properties, keep the Android Studio generated sdk.dir line,
+# then replace the URL with the production HTTPS management site.
+WEB_APP_URL=https://REPLACE-WITH-MANAGEMENT-DOMAIN

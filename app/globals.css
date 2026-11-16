@@ -95,3 +95,8 @@ body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
+
+@keyframes urgent-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.18); transform: scale(1); }
+  50% { box-shadow: 0 0 0 18px rgba(255,255,255,0); transform: scale(1.06); }
+}

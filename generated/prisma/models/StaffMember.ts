@@ -249,6 +249,8 @@ export type StaffMemberWhereInput = {
   uploadedFiles?: Prisma.DriveFileListRelationFilter
   createdFolders?: Prisma.DriveFolderListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  fcmDevices?: Prisma.FcmDeviceListRelationFilter
   followUpLogs?: Prisma.FollowUpLogListRelationFilter
   devFocusItems?: Prisma.DevFocusItemListRelationFilter
   productIdeas?: Prisma.ProductIdeaListRelationFilter
@@ -282,6 +284,8 @@ export type StaffMemberOrderByWithRelationInput = {
   uploadedFiles?: Prisma.DriveFileOrderByRelationAggregateInput
   createdFolders?: Prisma.DriveFolderOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
+  fcmDevices?: Prisma.FcmDeviceOrderByRelationAggregateInput
   followUpLogs?: Prisma.FollowUpLogOrderByRelationAggregateInput
   devFocusItems?: Prisma.DevFocusItemOrderByRelationAggregateInput
   productIdeas?: Prisma.ProductIdeaOrderByRelationAggregateInput
@@ -318,6 +322,8 @@ export type StaffMemberWhereUniqueInput = Prisma.AtLeast<{
   uploadedFiles?: Prisma.DriveFileListRelationFilter
   createdFolders?: Prisma.DriveFolderListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
+  fcmDevices?: Prisma.FcmDeviceListRelationFilter
   followUpLogs?: Prisma.FollowUpLogListRelationFilter
   devFocusItems?: Prisma.DevFocusItemListRelationFilter
   productIdeas?: Prisma.ProductIdeaListRelationFilter
@@ -385,6 +391,8 @@ export type StaffMemberCreateInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -416,6 +424,8 @@ export type StaffMemberUncheckedCreateInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -447,6 +457,8 @@ export type StaffMemberUpdateInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -478,6 +490,8 @@ export type StaffMemberUncheckedUpdateInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -814,6 +828,34 @@ export type StaffMemberUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StaffMemberUpdateToOneWithWhereWithoutNotificationsInput, Prisma.StaffMemberUpdateWithoutNotificationsInput>, Prisma.StaffMemberUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type StaffMemberCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.StaffMemberCreateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.StaffMemberCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.StaffMemberWhereUniqueInput
+}
+
+export type StaffMemberUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffMemberCreateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.StaffMemberCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.StaffMemberUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.StaffMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffMemberUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.StaffMemberUpdateWithoutPushSubscriptionsInput>, Prisma.StaffMemberUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type StaffMemberCreateNestedOneWithoutFcmDevicesInput = {
+  create?: Prisma.XOR<Prisma.StaffMemberCreateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedCreateWithoutFcmDevicesInput>
+  connectOrCreate?: Prisma.StaffMemberCreateOrConnectWithoutFcmDevicesInput
+  connect?: Prisma.StaffMemberWhereUniqueInput
+}
+
+export type StaffMemberUpdateOneRequiredWithoutFcmDevicesNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffMemberCreateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedCreateWithoutFcmDevicesInput>
+  connectOrCreate?: Prisma.StaffMemberCreateOrConnectWithoutFcmDevicesInput
+  upsert?: Prisma.StaffMemberUpsertWithoutFcmDevicesInput
+  connect?: Prisma.StaffMemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffMemberUpdateToOneWithWhereWithoutFcmDevicesInput, Prisma.StaffMemberUpdateWithoutFcmDevicesInput>, Prisma.StaffMemberUncheckedUpdateWithoutFcmDevicesInput>
+}
+
 export type StaffMemberCreateNestedOneWithoutCampaignsInput = {
   create?: Prisma.XOR<Prisma.StaffMemberCreateWithoutCampaignsInput, Prisma.StaffMemberUncheckedCreateWithoutCampaignsInput>
   connectOrCreate?: Prisma.StaffMemberCreateOrConnectWithoutCampaignsInput
@@ -919,6 +961,8 @@ export type StaffMemberCreateWithoutCompanyInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -949,6 +993,8 @@ export type StaffMemberUncheckedCreateWithoutCompanyInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1023,6 +1069,8 @@ export type StaffMemberCreateWithoutRoleInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1053,6 +1101,8 @@ export type StaffMemberUncheckedCreateWithoutRoleInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1109,6 +1159,8 @@ export type StaffMemberCreateWithoutAssignedTasksInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1139,6 +1191,8 @@ export type StaffMemberUncheckedCreateWithoutAssignedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1174,6 +1228,8 @@ export type StaffMemberCreateWithoutCreatedTasksInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1204,6 +1260,8 @@ export type StaffMemberUncheckedCreateWithoutCreatedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1250,6 +1308,8 @@ export type StaffMemberUpdateWithoutAssignedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1280,6 +1340,8 @@ export type StaffMemberUncheckedUpdateWithoutAssignedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1321,6 +1383,8 @@ export type StaffMemberUpdateWithoutCreatedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1351,6 +1415,8 @@ export type StaffMemberUncheckedUpdateWithoutCreatedTasksInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1381,6 +1447,8 @@ export type StaffMemberCreateWithoutKpiReportsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1411,6 +1479,8 @@ export type StaffMemberUncheckedCreateWithoutKpiReportsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1457,6 +1527,8 @@ export type StaffMemberUpdateWithoutKpiReportsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1487,6 +1559,8 @@ export type StaffMemberUncheckedUpdateWithoutKpiReportsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1517,6 +1591,8 @@ export type StaffMemberCreateWithoutTimeEntriesInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1547,6 +1623,8 @@ export type StaffMemberUncheckedCreateWithoutTimeEntriesInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1593,6 +1671,8 @@ export type StaffMemberUpdateWithoutTimeEntriesInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1623,6 +1703,8 @@ export type StaffMemberUncheckedUpdateWithoutTimeEntriesInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1653,6 +1735,8 @@ export type StaffMemberCreateWithoutLeadsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1683,6 +1767,8 @@ export type StaffMemberUncheckedCreateWithoutLeadsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1729,6 +1815,8 @@ export type StaffMemberUpdateWithoutLeadsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1759,6 +1847,8 @@ export type StaffMemberUncheckedUpdateWithoutLeadsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1789,6 +1879,8 @@ export type StaffMemberCreateWithoutLeadInteractionsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1819,6 +1911,8 @@ export type StaffMemberUncheckedCreateWithoutLeadInteractionsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1865,6 +1959,8 @@ export type StaffMemberUpdateWithoutLeadInteractionsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -1895,6 +1991,8 @@ export type StaffMemberUncheckedUpdateWithoutLeadInteractionsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1925,6 +2023,8 @@ export type StaffMemberCreateWithoutCreatedFoldersInput = {
   leadInteractions?: Prisma.LeadInteractionCreateNestedManyWithoutStaffInput
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -1955,6 +2055,8 @@ export type StaffMemberUncheckedCreateWithoutCreatedFoldersInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedCreateNestedManyWithoutStaffInput
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2001,6 +2103,8 @@ export type StaffMemberUpdateWithoutCreatedFoldersInput = {
   leadInteractions?: Prisma.LeadInteractionUpdateManyWithoutStaffNestedInput
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2031,6 +2135,8 @@ export type StaffMemberUncheckedUpdateWithoutCreatedFoldersInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedUpdateManyWithoutStaffNestedInput
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2061,6 +2167,8 @@ export type StaffMemberCreateWithoutUploadedFilesInput = {
   leadInteractions?: Prisma.LeadInteractionCreateNestedManyWithoutStaffInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2091,6 +2199,8 @@ export type StaffMemberUncheckedCreateWithoutUploadedFilesInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedCreateNestedManyWithoutStaffInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2137,6 +2247,8 @@ export type StaffMemberUpdateWithoutUploadedFilesInput = {
   leadInteractions?: Prisma.LeadInteractionUpdateManyWithoutStaffNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2167,6 +2279,8 @@ export type StaffMemberUncheckedUpdateWithoutUploadedFilesInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedUpdateManyWithoutStaffNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2198,6 +2312,8 @@ export type StaffMemberCreateWithoutFollowUpLogsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
   companyPosts?: Prisma.CompanyPostCreateNestedManyWithoutAuthorInput
@@ -2228,6 +2344,8 @@ export type StaffMemberUncheckedCreateWithoutFollowUpLogsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
   companyPosts?: Prisma.CompanyPostUncheckedCreateNestedManyWithoutAuthorInput
@@ -2274,6 +2392,8 @@ export type StaffMemberUpdateWithoutFollowUpLogsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
   companyPosts?: Prisma.CompanyPostUpdateManyWithoutAuthorNestedInput
@@ -2304,6 +2424,8 @@ export type StaffMemberUncheckedUpdateWithoutFollowUpLogsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
   companyPosts?: Prisma.CompanyPostUncheckedUpdateManyWithoutAuthorNestedInput
@@ -2333,6 +2455,8 @@ export type StaffMemberCreateWithoutNotificationsInput = {
   leadInteractions?: Prisma.LeadInteractionCreateNestedManyWithoutStaffInput
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2363,6 +2487,8 @@ export type StaffMemberUncheckedCreateWithoutNotificationsInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedCreateNestedManyWithoutStaffInput
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2409,6 +2535,8 @@ export type StaffMemberUpdateWithoutNotificationsInput = {
   leadInteractions?: Prisma.LeadInteractionUpdateManyWithoutStaffNestedInput
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2439,6 +2567,296 @@ export type StaffMemberUncheckedUpdateWithoutNotificationsInput = {
   leadInteractions?: Prisma.LeadInteractionUncheckedUpdateManyWithoutStaffNestedInput
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
+  followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
+  devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
+  productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
+  companyPosts?: Prisma.CompanyPostUncheckedUpdateManyWithoutAuthorNestedInput
+  postMentions?: Prisma.PostMentionUncheckedUpdateManyWithoutStaffNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+  marketingStrategy?: Prisma.MarketingStrategyUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type StaffMemberCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  avatar?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutStaffInput
+  role?: Prisma.RoleCreateNestedOneWithoutStaffInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutStaffInput
+  kpiReports?: Prisma.KPIReportCreateNestedManyWithoutStaffInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  leadInteractions?: Prisma.LeadInteractionCreateNestedManyWithoutStaffInput
+  uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
+  createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
+  followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
+  devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
+  productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
+  companyPosts?: Prisma.CompanyPostCreateNestedManyWithoutAuthorInput
+  postMentions?: Prisma.PostMentionCreateNestedManyWithoutStaffInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutCreatedByInput
+  marketingStrategy?: Prisma.MarketingStrategyCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffMemberUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  userId: string
+  companyId: string
+  roleId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  avatar?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutStaffInput
+  kpiReports?: Prisma.KPIReportUncheckedCreateNestedManyWithoutStaffInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  leadInteractions?: Prisma.LeadInteractionUncheckedCreateNestedManyWithoutStaffInput
+  uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
+  createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
+  followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
+  devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
+  productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
+  companyPosts?: Prisma.CompanyPostUncheckedCreateNestedManyWithoutAuthorInput
+  postMentions?: Prisma.PostMentionUncheckedCreateNestedManyWithoutStaffInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutCreatedByInput
+  marketingStrategy?: Prisma.MarketingStrategyUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffMemberCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.StaffMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffMemberCreateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type StaffMemberUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.StaffMemberUpdateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.StaffMemberCreateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.StaffMemberWhereInput
+}
+
+export type StaffMemberUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.StaffMemberWhereInput
+  data: Prisma.XOR<Prisma.StaffMemberUpdateWithoutPushSubscriptionsInput, Prisma.StaffMemberUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type StaffMemberUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutStaffNestedInput
+  role?: Prisma.RoleUpdateOneWithoutStaffNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutStaffNestedInput
+  kpiReports?: Prisma.KPIReportUpdateManyWithoutStaffNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  leadInteractions?: Prisma.LeadInteractionUpdateManyWithoutStaffNestedInput
+  uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
+  createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
+  followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
+  devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
+  productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
+  companyPosts?: Prisma.CompanyPostUpdateManyWithoutAuthorNestedInput
+  postMentions?: Prisma.PostMentionUpdateManyWithoutStaffNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutCreatedByNestedInput
+  marketingStrategy?: Prisma.MarketingStrategyUpdateManyWithoutCreatedByNestedInput
+}
+
+export type StaffMemberUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutStaffNestedInput
+  kpiReports?: Prisma.KPIReportUncheckedUpdateManyWithoutStaffNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  leadInteractions?: Prisma.LeadInteractionUncheckedUpdateManyWithoutStaffNestedInput
+  uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
+  followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
+  devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
+  productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
+  companyPosts?: Prisma.CompanyPostUncheckedUpdateManyWithoutAuthorNestedInput
+  postMentions?: Prisma.PostMentionUncheckedUpdateManyWithoutStaffNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+  marketingStrategy?: Prisma.MarketingStrategyUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type StaffMemberCreateWithoutFcmDevicesInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  avatar?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutStaffInput
+  role?: Prisma.RoleCreateNestedOneWithoutStaffInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  timeEntries?: Prisma.TimeEntryCreateNestedManyWithoutStaffInput
+  kpiReports?: Prisma.KPIReportCreateNestedManyWithoutStaffInput
+  leads?: Prisma.LeadCreateNestedManyWithoutAssigneeInput
+  leadInteractions?: Prisma.LeadInteractionCreateNestedManyWithoutStaffInput
+  uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
+  createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
+  devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
+  productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
+  companyPosts?: Prisma.CompanyPostCreateNestedManyWithoutAuthorInput
+  postMentions?: Prisma.PostMentionCreateNestedManyWithoutStaffInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutCreatedByInput
+  marketingStrategy?: Prisma.MarketingStrategyCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffMemberUncheckedCreateWithoutFcmDevicesInput = {
+  id?: string
+  userId: string
+  companyId: string
+  roleId?: string | null
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  avatar?: string | null
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  timeEntries?: Prisma.TimeEntryUncheckedCreateNestedManyWithoutStaffInput
+  kpiReports?: Prisma.KPIReportUncheckedCreateNestedManyWithoutStaffInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssigneeInput
+  leadInteractions?: Prisma.LeadInteractionUncheckedCreateNestedManyWithoutStaffInput
+  uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
+  createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
+  devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
+  productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
+  companyPosts?: Prisma.CompanyPostUncheckedCreateNestedManyWithoutAuthorInput
+  postMentions?: Prisma.PostMentionUncheckedCreateNestedManyWithoutStaffInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutCreatedByInput
+  marketingStrategy?: Prisma.MarketingStrategyUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type StaffMemberCreateOrConnectWithoutFcmDevicesInput = {
+  where: Prisma.StaffMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffMemberCreateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedCreateWithoutFcmDevicesInput>
+}
+
+export type StaffMemberUpsertWithoutFcmDevicesInput = {
+  update: Prisma.XOR<Prisma.StaffMemberUpdateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedUpdateWithoutFcmDevicesInput>
+  create: Prisma.XOR<Prisma.StaffMemberCreateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedCreateWithoutFcmDevicesInput>
+  where?: Prisma.StaffMemberWhereInput
+}
+
+export type StaffMemberUpdateToOneWithWhereWithoutFcmDevicesInput = {
+  where?: Prisma.StaffMemberWhereInput
+  data: Prisma.XOR<Prisma.StaffMemberUpdateWithoutFcmDevicesInput, Prisma.StaffMemberUncheckedUpdateWithoutFcmDevicesInput>
+}
+
+export type StaffMemberUpdateWithoutFcmDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutStaffNestedInput
+  role?: Prisma.RoleUpdateOneWithoutStaffNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  timeEntries?: Prisma.TimeEntryUpdateManyWithoutStaffNestedInput
+  kpiReports?: Prisma.KPIReportUpdateManyWithoutStaffNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutAssigneeNestedInput
+  leadInteractions?: Prisma.LeadInteractionUpdateManyWithoutStaffNestedInput
+  uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
+  createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
+  devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
+  productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
+  companyPosts?: Prisma.CompanyPostUpdateManyWithoutAuthorNestedInput
+  postMentions?: Prisma.PostMentionUpdateManyWithoutStaffNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutCreatedByNestedInput
+  marketingStrategy?: Prisma.MarketingStrategyUpdateManyWithoutCreatedByNestedInput
+}
+
+export type StaffMemberUncheckedUpdateWithoutFcmDevicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  timeEntries?: Prisma.TimeEntryUncheckedUpdateManyWithoutStaffNestedInput
+  kpiReports?: Prisma.KPIReportUncheckedUpdateManyWithoutStaffNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutAssigneeNestedInput
+  leadInteractions?: Prisma.LeadInteractionUncheckedUpdateManyWithoutStaffNestedInput
+  uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2470,6 +2888,8 @@ export type StaffMemberCreateWithoutCampaignsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2500,6 +2920,8 @@ export type StaffMemberUncheckedCreateWithoutCampaignsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2546,6 +2968,8 @@ export type StaffMemberUpdateWithoutCampaignsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2576,6 +3000,8 @@ export type StaffMemberUncheckedUpdateWithoutCampaignsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2606,6 +3032,8 @@ export type StaffMemberCreateWithoutMarketingStrategyInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2636,6 +3064,8 @@ export type StaffMemberUncheckedCreateWithoutMarketingStrategyInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2682,6 +3112,8 @@ export type StaffMemberUpdateWithoutMarketingStrategyInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2712,6 +3144,8 @@ export type StaffMemberUncheckedUpdateWithoutMarketingStrategyInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2742,6 +3176,8 @@ export type StaffMemberCreateWithoutCompanyPostsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2772,6 +3208,8 @@ export type StaffMemberUncheckedCreateWithoutCompanyPostsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2818,6 +3256,8 @@ export type StaffMemberUpdateWithoutCompanyPostsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2848,6 +3288,8 @@ export type StaffMemberUncheckedUpdateWithoutCompanyPostsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2878,6 +3320,8 @@ export type StaffMemberCreateWithoutPostMentionsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
@@ -2908,6 +3352,8 @@ export type StaffMemberUncheckedCreateWithoutPostMentionsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2954,6 +3400,8 @@ export type StaffMemberUpdateWithoutPostMentionsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -2984,6 +3432,8 @@ export type StaffMemberUncheckedUpdateWithoutPostMentionsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3014,6 +3464,8 @@ export type StaffMemberCreateWithoutDevFocusItemsInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaCreateNestedManyWithoutCreatedByInput
   companyPosts?: Prisma.CompanyPostCreateNestedManyWithoutAuthorInput
@@ -3044,6 +3496,8 @@ export type StaffMemberUncheckedCreateWithoutDevFocusItemsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   productIdeas?: Prisma.ProductIdeaUncheckedCreateNestedManyWithoutCreatedByInput
   companyPosts?: Prisma.CompanyPostUncheckedCreateNestedManyWithoutAuthorInput
@@ -3090,6 +3544,8 @@ export type StaffMemberUpdateWithoutDevFocusItemsInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
   companyPosts?: Prisma.CompanyPostUpdateManyWithoutAuthorNestedInput
@@ -3120,6 +3576,8 @@ export type StaffMemberUncheckedUpdateWithoutDevFocusItemsInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
   companyPosts?: Prisma.CompanyPostUncheckedUpdateManyWithoutAuthorNestedInput
@@ -3150,6 +3608,8 @@ export type StaffMemberCreateWithoutProductIdeasInput = {
   uploadedFiles?: Prisma.DriveFileCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemCreateNestedManyWithoutStaffInput
   companyPosts?: Prisma.CompanyPostCreateNestedManyWithoutAuthorInput
@@ -3180,6 +3640,8 @@ export type StaffMemberUncheckedCreateWithoutProductIdeasInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedCreateNestedManyWithoutUploadedByInput
   createdFolders?: Prisma.DriveFolderUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutStaffInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedCreateNestedManyWithoutStaffInput
   followUpLogs?: Prisma.FollowUpLogUncheckedCreateNestedManyWithoutStaffInput
   devFocusItems?: Prisma.DevFocusItemUncheckedCreateNestedManyWithoutStaffInput
   companyPosts?: Prisma.CompanyPostUncheckedCreateNestedManyWithoutAuthorInput
@@ -3226,6 +3688,8 @@ export type StaffMemberUpdateWithoutProductIdeasInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   companyPosts?: Prisma.CompanyPostUpdateManyWithoutAuthorNestedInput
@@ -3256,6 +3720,8 @@ export type StaffMemberUncheckedUpdateWithoutProductIdeasInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   companyPosts?: Prisma.CompanyPostUncheckedUpdateManyWithoutAuthorNestedInput
@@ -3299,6 +3765,8 @@ export type StaffMemberUpdateWithoutCompanyInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -3329,6 +3797,8 @@ export type StaffMemberUncheckedUpdateWithoutCompanyInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3387,6 +3857,8 @@ export type StaffMemberUpdateWithoutRoleInput = {
   uploadedFiles?: Prisma.DriveFileUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUpdateManyWithoutCreatedByNestedInput
@@ -3417,6 +3889,8 @@ export type StaffMemberUncheckedUpdateWithoutRoleInput = {
   uploadedFiles?: Prisma.DriveFileUncheckedUpdateManyWithoutUploadedByNestedInput
   createdFolders?: Prisma.DriveFolderUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutStaffNestedInput
+  fcmDevices?: Prisma.FcmDeviceUncheckedUpdateManyWithoutStaffNestedInput
   followUpLogs?: Prisma.FollowUpLogUncheckedUpdateManyWithoutStaffNestedInput
   devFocusItems?: Prisma.DevFocusItemUncheckedUpdateManyWithoutStaffNestedInput
   productIdeas?: Prisma.ProductIdeaUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3455,6 +3929,8 @@ export type StaffMemberCountOutputType = {
   uploadedFiles: number
   createdFolders: number
   notifications: number
+  pushSubscriptions: number
+  fcmDevices: number
   followUpLogs: number
   devFocusItems: number
   productIdeas: number
@@ -3474,6 +3950,8 @@ export type StaffMemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   uploadedFiles?: boolean | StaffMemberCountOutputTypeCountUploadedFilesArgs
   createdFolders?: boolean | StaffMemberCountOutputTypeCountCreatedFoldersArgs
   notifications?: boolean | StaffMemberCountOutputTypeCountNotificationsArgs
+  pushSubscriptions?: boolean | StaffMemberCountOutputTypeCountPushSubscriptionsArgs
+  fcmDevices?: boolean | StaffMemberCountOutputTypeCountFcmDevicesArgs
   followUpLogs?: boolean | StaffMemberCountOutputTypeCountFollowUpLogsArgs
   devFocusItems?: boolean | StaffMemberCountOutputTypeCountDevFocusItemsArgs
   productIdeas?: boolean | StaffMemberCountOutputTypeCountProductIdeasArgs
@@ -3559,6 +4037,20 @@ export type StaffMemberCountOutputTypeCountNotificationsArgs<ExtArgs extends run
 /**
  * StaffMemberCountOutputType without action
  */
+export type StaffMemberCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
+}
+
+/**
+ * StaffMemberCountOutputType without action
+ */
+export type StaffMemberCountOutputTypeCountFcmDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FcmDeviceWhereInput
+}
+
+/**
+ * StaffMemberCountOutputType without action
+ */
 export type StaffMemberCountOutputTypeCountFollowUpLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FollowUpLogWhereInput
 }
@@ -3630,6 +4122,8 @@ export type StaffMemberSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   uploadedFiles?: boolean | Prisma.StaffMember$uploadedFilesArgs<ExtArgs>
   createdFolders?: boolean | Prisma.StaffMember$createdFoldersArgs<ExtArgs>
   notifications?: boolean | Prisma.StaffMember$notificationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.StaffMember$pushSubscriptionsArgs<ExtArgs>
+  fcmDevices?: boolean | Prisma.StaffMember$fcmDevicesArgs<ExtArgs>
   followUpLogs?: boolean | Prisma.StaffMember$followUpLogsArgs<ExtArgs>
   devFocusItems?: boolean | Prisma.StaffMember$devFocusItemsArgs<ExtArgs>
   productIdeas?: boolean | Prisma.StaffMember$productIdeasArgs<ExtArgs>
@@ -3702,6 +4196,8 @@ export type StaffMemberInclude<ExtArgs extends runtime.Types.Extensions.Internal
   uploadedFiles?: boolean | Prisma.StaffMember$uploadedFilesArgs<ExtArgs>
   createdFolders?: boolean | Prisma.StaffMember$createdFoldersArgs<ExtArgs>
   notifications?: boolean | Prisma.StaffMember$notificationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.StaffMember$pushSubscriptionsArgs<ExtArgs>
+  fcmDevices?: boolean | Prisma.StaffMember$fcmDevicesArgs<ExtArgs>
   followUpLogs?: boolean | Prisma.StaffMember$followUpLogsArgs<ExtArgs>
   devFocusItems?: boolean | Prisma.StaffMember$devFocusItemsArgs<ExtArgs>
   productIdeas?: boolean | Prisma.StaffMember$productIdeasArgs<ExtArgs>
@@ -3734,6 +4230,8 @@ export type $StaffMemberPayload<ExtArgs extends runtime.Types.Extensions.Interna
     uploadedFiles: Prisma.$DriveFilePayload<ExtArgs>[]
     createdFolders: Prisma.$DriveFolderPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
+    fcmDevices: Prisma.$FcmDevicePayload<ExtArgs>[]
     followUpLogs: Prisma.$FollowUpLogPayload<ExtArgs>[]
     devFocusItems: Prisma.$DevFocusItemPayload<ExtArgs>[]
     productIdeas: Prisma.$ProductIdeaPayload<ExtArgs>[]
@@ -4160,6 +4658,8 @@ export interface Prisma__StaffMemberClient<T, Null = never, ExtArgs extends runt
   uploadedFiles<T extends Prisma.StaffMember$uploadedFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$uploadedFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DriveFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdFolders<T extends Prisma.StaffMember$createdFoldersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$createdFoldersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DriveFolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.StaffMember$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.StaffMember$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  fcmDevices<T extends Prisma.StaffMember$fcmDevicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$fcmDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FcmDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   followUpLogs<T extends Prisma.StaffMember$followUpLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$followUpLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FollowUpLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   devFocusItems<T extends Prisma.StaffMember$devFocusItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$devFocusItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DevFocusItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productIdeas<T extends Prisma.StaffMember$productIdeasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffMember$productIdeasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductIdeaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4841,6 +5341,54 @@ export type StaffMember$notificationsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * StaffMember.pushSubscriptions
+ */
+export type StaffMember$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * StaffMember.fcmDevices
+ */
+export type StaffMember$fcmDevicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FcmDevice
+   */
+  select?: Prisma.FcmDeviceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FcmDevice
+   */
+  omit?: Prisma.FcmDeviceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FcmDeviceInclude<ExtArgs> | null
+  where?: Prisma.FcmDeviceWhereInput
+  orderBy?: Prisma.FcmDeviceOrderByWithRelationInput | Prisma.FcmDeviceOrderByWithRelationInput[]
+  cursor?: Prisma.FcmDeviceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FcmDeviceScalarFieldEnum | Prisma.FcmDeviceScalarFieldEnum[]
 }
 
 /**

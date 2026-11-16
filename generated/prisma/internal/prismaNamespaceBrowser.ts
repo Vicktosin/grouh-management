@@ -67,6 +67,8 @@ export const ModelName = {
   DriveFile: 'DriveFile',
   FollowUpLog: 'FollowUpLog',
   Notification: 'Notification',
+  PushSubscription: 'PushSubscription',
+  FcmDevice: 'FcmDevice',
   DriveFileTask: 'DriveFileTask',
   Campaign: 'Campaign',
   MarketingChannel: 'MarketingChannel',
@@ -77,7 +79,8 @@ export const ModelName = {
   PostMention: 'PostMention',
   DevFocusItem: 'DevFocusItem',
   SoftwareTool: 'SoftwareTool',
-  ProductIdea: 'ProductIdea'
+  ProductIdea: 'ProductIdea',
+  Banner: 'Banner'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -153,6 +156,12 @@ export const TaskScalarFieldEnum = {
   dueDate: 'dueDate',
   status: 'status',
   priority: 'priority',
+  urgentAlert: 'urgentAlert',
+  alarmAt: 'alarmAt',
+  alarmClaimedAt: 'alarmClaimedAt',
+  alarmSentAt: 'alarmSentAt',
+  alarmAttempts: 'alarmAttempts',
+  alarmFailedAt: 'alarmFailedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -332,6 +341,31 @@ export const NotificationScalarFieldEnum = {
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  isAndroid: 'isAndroid',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const FcmDeviceScalarFieldEnum = {
+  id: 'id',
+  staffId: 'staffId',
+  token: 'token',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FcmDeviceScalarFieldEnum = (typeof FcmDeviceScalarFieldEnum)[keyof typeof FcmDeviceScalarFieldEnum]
+
+
 export const DriveFileTaskScalarFieldEnum = {
   fileId: 'fileId',
   taskId: 'taskId'
@@ -479,6 +513,24 @@ export const ProductIdeaScalarFieldEnum = {
 } as const
 
 export type ProductIdeaScalarFieldEnum = (typeof ProductIdeaScalarFieldEnum)[keyof typeof ProductIdeaScalarFieldEnum]
+
+
+export const BannerScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  title: 'title',
+  imageUrl: 'imageUrl',
+  linkUrl: 'linkUrl',
+  targetPage: 'targetPage',
+  isActive: 'isActive',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BannerScalarFieldEnum = (typeof BannerScalarFieldEnum)[keyof typeof BannerScalarFieldEnum]
 
 
 export const SortOrder = {

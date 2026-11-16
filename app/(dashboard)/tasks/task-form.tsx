@@ -16,26 +16,32 @@ export function TaskForm({
 }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     title: "",
     description: "",
     assigneeId: "",
     priority: "medium",
     dueDate: "",
+    urgentAlert: false,
+    alarmAt: "",
   });
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    await fetch("/api/tasks", {
+    setError("");
+    const res = await fetch("/api/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, creatorId, companyId }),
+      body: JSON.stringify({ ...form, alarmAt: form.alarmAt ? new Date(form.alarmAt).toISOString() : null, creatorId, companyId }),
     });
+    const result = await res.json().catch(() => ({}));
     setLoading(false);
+    if (!res.ok) { setError(result.error ?? "Could not save this task."); return; }
     setOpen(false);
-    setForm({ title: "", description: "", assigneeId: "", priority: "medium", dueDate: "" });
+    setForm({ title: "", description: "", assigneeId: "", priority: "medium", dueDate: "", urgentAlert: false, alarmAt: "" });
     router.refresh();
   }
 
@@ -73,6 +79,7 @@ export function TaskForm({
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {error && <p role="alert" className="text-sm" style={{ color: "#e05252" }}>{error}</p>}
               <div>
                 <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Task Title *</label>
                 <input required style={inputStyle} placeholder="e.g. Upload Week 3 course videos" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
@@ -106,6 +113,18 @@ export function TaskForm({
                   <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text-muted)" }}>Due Date</label>
                   <input type="date" style={inputStyle} value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} />
                 </div>
+              </div>
+
+              <div className="rounded-xl p-3" style={{ background: "var(--surface-2)", border: "1px solid var(--border)" }}>
+                <label className="flex items-start gap-2 text-sm font-medium" style={{ color: "var(--text)" }}>
+                  <input type="checkbox" checked={form.urgentAlert} onChange={(e) => setForm({ ...form, urgentAlert: e.target.checked, alarmAt: e.target.checked ? form.alarmAt : "" })} className="mt-1" />
+                  Call-style urgent alert
+                </label>
+                {form.urgentAlert && <>
+                  <p className="text-xs mt-2 mb-2" style={{ color: "var(--text-muted)" }}>Leave the time empty to alert immediately. Scheduled alerts need the server alarm scheduler enabled.</p>
+                  <label className="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Schedule for (optional)</label>
+                  <input type="datetime-local" style={inputStyle} value={form.alarmAt} onChange={(e) => setForm({ ...form, alarmAt: e.target.value })} />
+                </>}
               </div>
 
               <div className="flex gap-3 pt-2">
