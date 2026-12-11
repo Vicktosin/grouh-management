@@ -45,7 +45,8 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Not behind login: Next's assets, the PWA files (phones must load the
   // manifest, service worker and icons to install the app), Android's
-  // app-link file (.well-known) and the alarm scheduler (it checks
-  // CRON_SECRET itself).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icon-192.png|icon-512.png|icon.svg|\\.well-known/|api/cron/).*)"],
+  // app-link file (.well-known), the alarm scheduler (it checks
+  // CRON_SECRET itself) and the MCP gateway for remote agents (it checks
+  // MCP_GATEWAY_KEY itself, see lib/mcp-gateway.ts).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|icon-192.png|icon-512.png|icon.svg|\\.well-known/|api/cron/|api/mcp(?:/|$)).*)"],
 };

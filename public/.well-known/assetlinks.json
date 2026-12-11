@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.grouhacademy.management.twa",
+      "sha256_cert_fingerprints": ["91:D0:AA:79:CB:3C:33:00:E2:DA:27:92:DB:38:91:F8:5C:4F:69:28:A2:1D:31:66:36:47:4C:7E:BB:89:52:95"]
+    }
+  }
+]
