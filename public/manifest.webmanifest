@@ -1,7 +1,7 @@
 {
-  "name": "Grouh Management",
-  "short_name": "Grouh",
-  "description": "Grouh staff management and urgent task alerts",
+  "name": "Work",
+  "short_name": "Work",
+  "description": "Staff management and urgent task alerts",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#111827",

@@ -46,8 +46,7 @@ export default function LoginPage() {
             </svg>
           </div>
           <div>
-            <p className="text-sm font-bold text-white leading-tight">Grouh</p>
-            <p className="text-xs font-medium leading-tight" style={{ color: "rgba(255,255,255,0.45)" }}>Management</p>
+            <p className="text-sm font-bold text-white leading-tight">Work</p>
           </div>
         </div>
 
@@ -81,7 +80,7 @@ export default function LoginPage() {
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
-            <p className="text-base font-bold" style={{ color: "var(--text)" }}>Grouh Management</p>
+            <p className="text-base font-bold" style={{ color: "var(--text)" }}>Work</p>
           </div>
 
           <h2 className="text-2xl font-bold mb-1" style={{ color: "var(--text)" }}>Welcome back</h2>

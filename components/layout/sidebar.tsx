@@ -322,7 +322,7 @@ export function Sidebar({
           <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
         </svg>
       </button>
-      <p className="flex-1 text-sm font-bold" style={{ color: "white" }}>Grouh <span style={{ color: "rgba(255,255,255,0.45)", fontWeight: 500 }}>Management</span></p>
+      <p className="flex-1 text-sm font-bold" style={{ color: "white" }}>Work</p>
       <button
         type="button"
         onClick={() => setPanelOpen(true)}
@@ -359,8 +359,7 @@ export function Sidebar({
           </svg>
         </div>
         <div>
-          <p className="text-sm font-bold leading-tight" style={{ color: "white" }}>Grouh</p>
-          <p className="text-xs font-medium leading-tight" style={{ color: "rgba(255,255,255,0.4)" }}>Management</p>
+          <p className="text-sm font-bold leading-tight" style={{ color: "white" }}>Work</p>
         </div>
       </div>
 

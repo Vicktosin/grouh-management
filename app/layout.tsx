@@ -3,10 +3,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Grouh Management",
+  title: "Work",
   description: "Internal staff management platform",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Grouh", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Work", statusBarStyle: "black-translucent" },
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
 
