@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
         companyId: staff.companyId,
         name: name ?? "New Calendar",
         description: description || null,
-        color: color ?? "#1c1d52",
+        color: color ?? "#c62828",
       },
     });
 

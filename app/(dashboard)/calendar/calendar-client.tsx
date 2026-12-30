@@ -48,7 +48,7 @@ const STATUS_DOT: Record<string, string> = {
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAY_NAMES   = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
-const PALETTE = ["#1c1d52","#5fbb46","#f0be43","#4285f4","#e1306c","#db4437","#9c27b0","#0a66c2","#8892a4"];
+const PALETTE = ["#c62828","#5fbb46","#f0be43","#4285f4","#e1306c","#db4437","#9c27b0","#0a66c2","#8892a4"];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -63,7 +63,7 @@ function toDateKey(y: number, m: number, d: number) {
 function NewCalendarModal({ onCreated, onClose }: { onCreated: (c: CalendarMeta) => void; onClose: () => void }) {
   const [name, setName]   = useState("");
   const [desc, setDesc]   = useState("");
-  const [color, setColor] = useState("#1c1d52");
+  const [color, setColor] = useState("#c62828");
   const [saving, setSaving] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -178,7 +178,7 @@ function CalendarGrid({
               return (
                 <div key={day} className="min-h-28 p-2 flex flex-col gap-1"
                   style={{
-                    background: isToday(day) ? "rgba(28,29,82,0.06)" : isWknd ? "rgba(255,255,255,0.01)" : "var(--background)",
+                    background: isToday(day) ? "rgba(198,40,40,0.06)" : isWknd ? "rgba(255,255,255,0.01)" : "var(--background)",
                     borderRight: di < 6 ? "1px solid var(--border)" : undefined,
                   }}
                 >

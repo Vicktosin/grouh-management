@@ -197,7 +197,7 @@ function CheckInCard({
           onClick={handleSave}
           disabled={saving}
           className="w-full py-3 rounded-xl text-sm font-bold transition-all"
-          style={{ background: isCleared ? "#5fbb46" : "#1c1d52", color: "white", opacity: saving ? 0.7 : 1 }}
+          style={{ background: isCleared ? "#5fbb46" : "#c62828", color: "white", opacity: saving ? 0.7 : 1 }}
         >
           {saving ? "Saving…" : isSubmitted ? "Update Check-in" : "Submit Check-in"}
         </button>

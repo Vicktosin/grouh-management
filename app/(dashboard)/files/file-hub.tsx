@@ -321,7 +321,7 @@ function AddFolderModal({ onAdded, onClose }: { onAdded: (f: FolderItem) => void
   const [color, setColor] = useState("#5fbb46");
   const [saving, setSaving] = useState(false);
 
-  const COLORS = ["#5fbb46", "#1c1d52", "#f0be43", "#4285f4", "#db4437", "#9c27b0", "#8892a4"];
+  const COLORS = ["#5fbb46", "#c62828", "#f0be43", "#4285f4", "#db4437", "#9c27b0", "#8892a4"];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

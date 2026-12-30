@@ -279,7 +279,7 @@ function Composer({
           onClick={post}
           disabled={posting || !content.trim()}
           className="px-5 py-2 rounded-xl text-sm font-bold transition-all"
-          style={{ background: type === "announcement" ? "#f0be43" : type === "event" ? "#5fbb46" : "#1c1d52", color: type === "announcement" ? "#1c1d52" : "white", opacity: posting || !content.trim() ? 0.5 : 1 }}
+          style={{ background: type === "announcement" ? "#f0be43" : type === "event" ? "#5fbb46" : "#c62828", color: type === "announcement" ? "#1f1f1f" : "white", opacity: posting || !content.trim() ? 0.5 : 1 }}
         >
           {posting ? "Posting…" : "Post"}
         </button>

@@ -73,7 +73,7 @@ function AddChannelModal({ onClose, onAdded }: { onClose:()=>void; onAdded:(c:Ch
         </div>
         <div className="flex gap-3 pt-2">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold" style={{ background:"var(--surface-2)", color:"var(--text-muted)" }}>Cancel</button>
-          <button onClick={save} disabled={saving||!name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#1c1d52", color:"white", opacity:saving?0.7:1 }}>
+          <button onClick={save} disabled={saving||!name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#c62828", color:"white", opacity:saving?0.7:1 }}>
             {saving?"Saving…":"Add Channel"}
           </button>
         </div>
@@ -285,11 +285,11 @@ export function ChannelsClient({
         <div className="flex items-center gap-3 mb-3 flex-wrap">
           <p className="text-xs font-bold uppercase tracking-widest" style={{ color:"var(--text-subtle)" }}>Performance Log</p>
           <div className="flex gap-1.5 flex-wrap">
-            <button onClick={() => setFilterCh(null)} className="text-xs px-2.5 py-1 rounded-full" style={{ background:!filterCh?"#1c1d52":"var(--surface)", color:!filterCh?"white":"var(--text-muted)", border:`1px solid ${!filterCh?"#1c1d52":"var(--border)"}` }}>
+            <button onClick={() => setFilterCh(null)} className="text-xs px-2.5 py-1 rounded-full" style={{ background:!filterCh?"#c62828":"var(--surface)", color:!filterCh?"white":"var(--text-muted)", border:`1px solid ${!filterCh?"#c62828":"var(--border)"}` }}>
               All
             </button>
             {channels.map((ch) => (
-              <button key={ch.id} onClick={() => setFilterCh(ch.id)} className="text-xs px-2.5 py-1 rounded-full" style={{ background:filterCh===ch.id?"#1c1d52":"var(--surface)", color:filterCh===ch.id?"white":"var(--text-muted)", border:`1px solid ${filterCh===ch.id?"#1c1d52":"var(--border)"}` }}>
+              <button key={ch.id} onClick={() => setFilterCh(ch.id)} className="text-xs px-2.5 py-1 rounded-full" style={{ background:filterCh===ch.id?"#c62828":"var(--surface)", color:filterCh===ch.id?"white":"var(--text-muted)", border:`1px solid ${filterCh===ch.id?"#c62828":"var(--border)"}` }}>
                 {ch.name}
               </button>
             ))}

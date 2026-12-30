@@ -33,8 +33,8 @@ function SidebarClock({ clockedInAt }: { clockedInAt: string | null }) {
     <div
       className="mx-2 mb-2 rounded-xl px-3 py-3"
       style={{
-        background: clockedInAt ? "rgba(95,187,70,0.18)" : "rgba(95,187,70,0.10)",
-        border: "1px solid rgba(95,187,70,0.35)",
+        background: clockedInAt ? "rgba(255,255,255,0.20)" : "rgba(255,255,255,0.10)",
+        border: "1px solid rgba(255,255,255,0.30)",
       }}
     >
       {/* Current time */}
@@ -48,15 +48,15 @@ function SidebarClock({ clockedInAt }: { clockedInAt: string | null }) {
       {/* Clocked-in status */}
       {clockedInAt ? (
         <div className="mt-2">
-          <p className="text-sm font-bold tabular-nums" style={{ color: "#5fbb46", letterSpacing: "0.04em" }}>
+          <p className="text-sm font-bold tabular-nums" style={{ color: "white", letterSpacing: "0.04em" }}>
             {elapsedStr}
           </p>
-          <p className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>
+          <p className="text-xs mt-0.5" style={{ color: "rgba(255,255,255,0.85)" }}>
             in since {clockInTime}
           </p>
         </div>
       ) : (
-        <p className="text-xs mt-1.5" style={{ color: "rgba(255,255,255,0.4)" }}>
+        <p className="text-xs mt-1.5" style={{ color: "rgba(255,255,255,0.85)" }}>
           Not clocked in
         </p>
       )}
@@ -335,7 +335,7 @@ export function Sidebar({
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full text-[10px] font-bold leading-4 text-center" style={{ background: "#e34b4b", color: "white" }}>
+          <span className="absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full text-[10px] font-bold leading-4 text-center" style={{ background: "white", color: "#c62828" }}>
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -350,7 +350,7 @@ export function Sidebar({
     >
       {/* Brand */}
       <div className="px-4 py-5 flex items-center gap-3" style={{ borderBottom: "1px solid var(--sidebar-border)" }}>
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--success)" }}>
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(255,255,255,0.2)" }}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
             <circle cx="9" cy="7" r="4" />
@@ -366,7 +366,7 @@ export function Sidebar({
       {/* Role badge */}
       {roleTitle && (
         <div className="px-4 py-2.5" style={{ borderBottom: "1px solid var(--sidebar-border)" }}>
-          <p className="text-xs truncate" style={{ color: "rgba(255,255,255,0.45)" }}>{roleTitle}</p>
+          <p className="text-xs truncate" style={{ color: "rgba(255,255,255,0.85)" }}>{roleTitle}</p>
         </div>
       )}
 
@@ -392,12 +392,12 @@ export function Sidebar({
               {item.key === "tasks" && newTaskCount > 0 && !active && (
                 <span
                   className="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full leading-none"
-                  style={{ background: "var(--success)", color: "white", fontSize: 10 }}
+                  style={{ background: "white", color: "#c62828", fontSize: 10 }}
                 >
                   {newTaskCount}
                 </span>
               )}
-              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full" style={{ background: "var(--success)" }} />}
+              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full" style={{ background: "white" }} />}
             </Link>
           );
         })}
@@ -424,7 +424,7 @@ export function Sidebar({
           {unreadCount > 0 && (
             <span
               className="ml-auto text-xs font-bold px-1.5 py-0.5 rounded-full leading-none"
-              style={{ background: "#e05252", color: "white", fontSize: 10, minWidth: 18, textAlign: "center" }}
+              style={{ background: "white", color: "#c62828", fontSize: 10, minWidth: 18, textAlign: "center" }}
             >
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
@@ -472,7 +472,7 @@ export function Sidebar({
           onClick={handleSignOut}
           className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all"
           style={{ color: "var(--sidebar-text)" }}
-          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(224,82,82,0.15)"; (e.currentTarget as HTMLElement).style.color = "#ff8080"; }}
+          onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--sidebar-hover-bg)"; (e.currentTarget as HTMLElement).style.color = "white"; }}
           onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "var(--sidebar-text)"; }}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

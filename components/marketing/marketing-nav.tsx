@@ -25,7 +25,7 @@ export function MarketingNav() {
             href={t.href}
             className="px-5 py-2 rounded-lg text-sm font-semibold transition-all"
             style={{
-              background: active ? "#1c1d52" : "transparent",
+              background: active ? "#c62828" : "transparent",
               color: active ? "white" : "var(--text-muted)",
             }}
           >

@@ -28,15 +28,15 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex" style={{ background: "var(--background)" }}>
-      {/* Left panel — brand blue */}
+      {/* Left panel — brand red */}
       <div
         className="hidden lg:flex flex-col justify-between w-96 shrink-0 p-10"
-        style={{ background: "#1c1d52" }}
+        style={{ background: "#c62828" }}
       >
         <div className="flex items-center gap-3">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{ background: "#5fbb46" }}
+            style={{ background: "rgba(255,255,255,0.2)" }}
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -54,12 +54,12 @@ export default function LoginPage() {
           <p className="text-3xl font-bold leading-snug text-white mb-3">
             Manage your team,<br />move faster.
           </p>
-          <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.85)" }}>
             Tasks, KPIs, time tracking, CRM and content planning — all in one place for your team.
           </p>
         </div>
 
-        <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>
+        <p className="text-xs" style={{ color: "rgba(255,255,255,0.75)" }}>
           © 2026 Grouh Academy
         </p>
       </div>
@@ -71,7 +71,7 @@ export default function LoginPage() {
           <div className="lg:hidden flex items-center gap-3 mb-10">
             <div
               className="w-9 h-9 rounded-xl flex items-center justify-center"
-              style={{ background: "#1c1d52" }}
+              style={{ background: "#c62828" }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -103,7 +103,7 @@ export default function LoginPage() {
                   border: "1.5px solid var(--border)",
                   color: "var(--text)",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "#1c1d52")}
+                onFocus={(e) => (e.target.style.borderColor = "#c62828")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border)")}
               />
             </div>
@@ -124,7 +124,7 @@ export default function LoginPage() {
                   border: "1.5px solid var(--border)",
                   color: "var(--text)",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "#1c1d52")}
+                onFocus={(e) => (e.target.style.borderColor = "#c62828")}
                 onBlur={(e) => (e.target.style.borderColor = "var(--border)")}
               />
             </div>
@@ -143,7 +143,7 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-3 rounded-xl text-sm font-bold transition-opacity mt-2"
               style={{
-                background: "#1c1d52",
+                background: "#c62828",
                 color: "white",
                 opacity: loading ? 0.7 : 1,
               }}

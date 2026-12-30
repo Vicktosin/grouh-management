@@ -35,7 +35,7 @@ export default async function ContentCalendarPage() {
       // If no calendars exist, auto-create a default one for managers
       if (rawCalendars.length === 0 && isManager) {
         const created = await db.contentCalendar.create({
-          data: { companyId: staff.companyId, name: "Main Calendar", color: "#1c1d52" },
+          data: { companyId: staff.companyId, name: "Main Calendar", color: "#c62828" },
           select: { id: true, name: true, description: true, color: true, createdAt: true },
         });
         rawCalendars.push(created);

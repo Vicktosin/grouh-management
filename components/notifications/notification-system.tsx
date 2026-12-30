@@ -51,7 +51,7 @@ function timeAgo(iso: string) {
 
 const URGENCY_STYLE: Record<string, { border: string; bg: string; icon: string; iconColor: string; barColor: string }> = {
   low:      { border: "var(--border)",    bg: "var(--surface)", icon: "ℹ", iconColor: "var(--text-subtle)", barColor: "var(--border)" },
-  normal:   { border: "#1c1d52",          bg: "var(--surface)", icon: "🔔", iconColor: "#1c1d52",           barColor: "#1c1d52" },
+  normal:   { border: "var(--text-muted)",          bg: "var(--surface)", icon: "🔔", iconColor: "var(--text-muted)",           barColor: "var(--text-muted)" },
   high:     { border: "#f0be43",          bg: "var(--surface)", icon: "⚠", iconColor: "#c99a1a",            barColor: "#f0be43" },
   critical: { border: "#e05252",          bg: "var(--surface)", icon: "🚨", iconColor: "#e05252",            barColor: "#e05252" },
 };
@@ -119,7 +119,7 @@ export function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: (
   return (
     <div style={{
       position: "fixed", inset: 0, zIndex: 9998,
-      background: `rgba(5,8,24,${visible ? 0.94 : 0})`,
+      background: `rgba(20,8,8,${visible ? 0.94 : 0})`,
       transition: "background 0.3s",
       display: "flex", alignItems: "center", justifyContent: "center",
     }}>
@@ -127,8 +127,8 @@ export function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: (
         transform: visible ? "scale(1)" : "scale(0.92)",
         opacity: visible ? 1 : 0,
         transition: "transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease",
-        background: "linear-gradient(155deg, #202947, #0c1224 75%)",
-        border: "1px solid rgba(255,255,255,0.14)",
+        background: "var(--surface)",
+        border: "1px solid var(--border)",
         borderRadius: 32,
         padding: "44px 28px 34px",
         maxWidth: 420,
@@ -137,7 +137,7 @@ export function CriticalModal({ notif, onDismiss }: { notif: Notif; onDismiss: (
         boxShadow: "0 20px 60px rgba(224,82,82,0.3)",
       }}>
         <div style={{ fontSize: 48, marginBottom: 16 }}>🚨</div>
-        <p style={{ fontSize: 20, fontWeight: 800, color: "#e05252", marginBottom: 10 }}>{notif.title}</p>
+        <p style={{ fontSize: 20, fontWeight: 800, color: "#c62828", marginBottom: 10 }}>{notif.title}</p>
         <p style={{ fontSize: 14, color: "var(--text-muted)", lineHeight: 1.6, marginBottom: 28 }}>{notif.message}</p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
           <button
@@ -172,14 +172,14 @@ function IncomingCallModal({ notif, onDismiss }: { notif: Notif; onDismiss: () =
   }, []);
   const taskUrl = notif.relatedId ? `/tasks?incomingTask=${encodeURIComponent(notif.relatedId)}` : "/tasks";
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(5,8,24,0.96)", display: "grid", placeItems: "center", padding: 24 }}>
-      <div style={{ width: "min(100%, 400px)", textAlign: "center", color: "white", padding: "48px 24px", borderRadius: 32, background: "linear-gradient(155deg,#202947,#0c1224 75%)", boxShadow: "0 24px 90px rgba(0,0,0,.65)" }}>
+    <div style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(20,8,8,0.96)", display: "grid", placeItems: "center", padding: 24 }}>
+      <div style={{ width: "min(100%, 400px)", textAlign: "center", color: "white", padding: "48px 24px", borderRadius: 32, background: "linear-gradient(155deg,#c62828,#8e1616 75%)", boxShadow: "0 24px 90px rgba(0,0,0,.65)" }}>
         <div style={{ width: 96, height: 96, borderRadius: "50%", margin: "0 auto 24px", display: "grid", placeItems: "center", background: "rgba(255,255,255,.12)", fontSize: 42, animation: "urgent-pulse 1.4s ease-in-out infinite" }}>☎</div>
         <p style={{ fontSize: 12, letterSpacing: 2, opacity: .65, textTransform: "uppercase", marginBottom: 12 }}>Incoming urgent task</p>
         <p style={{ fontSize: 25, fontWeight: 800, marginBottom: 10 }}>{notif.title}</p>
         <p style={{ fontSize: 15, lineHeight: 1.6, opacity: .8, marginBottom: 40 }}>{notif.message}</p>
         <div style={{ display: "flex", justifyContent: "center", gap: 48 }}>
-          <button aria-label="Dismiss alert" onClick={() => { stopUrgentRingtone(); onDismiss(); }} style={{ width: 76, height: 76, border: 0, borderRadius: "50%", background: "#e34b4b", color: "white", fontSize: 28, cursor: "pointer" }}>✕</button>
+          <button aria-label="Dismiss alert" onClick={() => { stopUrgentRingtone(); onDismiss(); }} style={{ width: 76, height: 76, border: 0, borderRadius: "50%", background: "white", color: "#c62828", fontSize: 28, cursor: "pointer" }}>✕</button>
           <button aria-label="Answer and view task" onClick={() => { stopUrgentRingtone(); router.push(taskUrl); onDismiss(); }} style={{ width: 76, height: 76, border: 0, borderRadius: "50%", background: "#35b86b", color: "white", fontSize: 28, cursor: "pointer" }}>☎</button>
         </div>
         <p style={{ display: "flex", justifyContent: "center", gap: 56, marginTop: 12, fontSize: 12, opacity: .65 }}><span>Dismiss</span><span>Answer</span></p>
@@ -247,7 +247,7 @@ function NotificationPanel({ notifications, onMarkRead, onMarkAll, onClose }: {
                     padding: "14px 20px",
                     borderBottom: "1px solid var(--border-subtle)",
                     display: "flex", gap: 12, alignItems: "flex-start",
-                    background: n.isRead ? "transparent" : "rgba(28,29,82,0.04)",
+                    background: n.isRead ? "transparent" : "rgba(198,40,40,0.04)",
                     cursor: n.isRead ? "default" : "pointer",
                     borderLeft: `3px solid ${n.isRead ? "transparent" : s.barColor}`,
                   }}

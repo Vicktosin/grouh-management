@@ -114,7 +114,7 @@ function EntryModal({
 
         <div className="flex gap-3 pt-2">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold" style={{ background:"var(--surface-2)", color:"var(--text-muted)" }}>Cancel</button>
-          <button onClick={save} disabled={saving||!form.title.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:TYPE_META[form.type]?.color??"#1c1d52", color:"white", opacity:saving?0.7:1 }}>
+          <button onClick={save} disabled={saving||!form.title.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:TYPE_META[form.type]?.color??"#c62828", color:"white", opacity:saving?0.7:1 }}>
             {saving?"Saving…":initial?.id?"Save Changes":"Create Entry"}
           </button>
         </div>
@@ -215,7 +215,7 @@ export function StrategyClient({ initialEntries }: { initialEntries: Entry[] }) 
           <h1 className="text-2xl font-bold" style={{ color:"var(--text)" }}>Marketing</h1>
           <p className="text-sm mt-1" style={{ color:"var(--text-muted)" }}>Strategy Board — research, competitor analysis, positioning and briefs.</p>
         </div>
-        <button onClick={() => setEditing("new")} className="px-5 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#1c1d52", color:"white" }}>
+        <button onClick={() => setEditing("new")} className="px-5 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#c62828", color:"white" }}>
           + New Entry
         </button>
       </div>
@@ -226,7 +226,7 @@ export function StrategyClient({ initialEntries }: { initialEntries: Entry[] }) 
       <div className="flex gap-2 mb-6 flex-wrap">
         <button onClick={() => setTypeFilter("all")}
           className="px-3 py-1.5 rounded-full text-xs font-semibold"
-          style={{ background:typeFilter==="all"?"#1c1d52":"var(--surface)", color:typeFilter==="all"?"white":"var(--text-muted)", border:`1px solid ${typeFilter==="all"?"#1c1d52":"var(--border)"}` }}>
+          style={{ background:typeFilter==="all"?"#c62828":"var(--surface)", color:typeFilter==="all"?"white":"var(--text-muted)", border:`1px solid ${typeFilter==="all"?"#c62828":"var(--border)"}` }}>
           All ({entries.length})
         </button>
         {ENTRY_TYPES.map((t) => {

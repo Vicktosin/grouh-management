@@ -69,7 +69,7 @@ const STATUS_COLORS: Record<string, string> = {
   planning: "#f0be43",
   active:   "#5fbb46",
   paused:   "#6b7280",
-  completed:"#1c1d52",
+  completed:"#374151",
 };
 
 const STRATEGY_COLORS: Record<string, string> = {
@@ -241,7 +241,7 @@ export function MarketingDashboard({
                 onClick={() => setActiveTab(t)}
                 className="px-4 py-1.5 rounded-md text-sm font-semibold transition-all"
                 style={{
-                  background: activeTab === t ? "#1c1d52" : "transparent",
+                  background: activeTab === t ? "#c62828" : "transparent",
                   color: activeTab === t ? "white" : "var(--text-muted)",
                 }}
               >

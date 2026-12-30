@@ -36,7 +36,7 @@ const COLUMNS: Column[] = [
   { id: "overdue", label: "Overdue", sublabel: "Past due", accent: "#e05252" },
   { id: "today", label: "Today", sublabel: "Due today", accent: "#f0be43" },
   { id: "week", label: "This Week", sublabel: "Next 7 days", accent: "#5fbb46" },
-  { id: "month", label: "This Month", sublabel: "Rest of month", accent: "#1c1d52" },
+  { id: "month", label: "This Month", sublabel: "Rest of month", accent: "#374151" },
   { id: "later", label: "Later", sublabel: "No date / future", accent: "#8892a4" },
 ];
 
@@ -67,7 +67,7 @@ const PRIORITY_META: Record<string, { label: string; bg: string; color: string }
 const STATUS_META: Record<string, { label: string; bg: string; color: string; next: string }> = {
   pending:     { label: "To Do",       bg: "rgba(136,146,164,0.15)", color: "#8892a4", next: "in_progress" },
   in_progress: { label: "In Progress", bg: "rgba(240,190,67,0.15)",  color: "#c99a1a", next: "review" },
-  review:      { label: "Review",      bg: "rgba(28,29,82,0.12)",    color: "#1c1d52",  next: "completed" },
+  review:      { label: "Review",      bg: "var(--surface-3)", color: "var(--text-muted)",  next: "completed" },
   completed:   { label: "Done",        bg: "rgba(95,187,70,0.12)",   color: "#5fbb46",  next: "pending" },
 };
 

@@ -280,7 +280,7 @@ function page(appName: string, inner: string, status = 200, extraHead = "") {
 main{background:#fff;max-width:440px;width:100%;padding:28px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 h1{font-size:20px;margin:0 0 12px}p{line-height:1.5;margin:0 0 12px}code{background:#edf2f7;padding:1px 4px;border-radius:4px;word-break:break-all}
 label{display:block;font-weight:600;margin:16px 0 6px}input[type=password]{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border:1px solid #cbd5e0;border-radius:8px}
-button,.btn{display:inline-block;margin-top:16px;background:#1a365d;color:#fff;border:0;padding:11px 18px;font-size:15px;border-radius:8px;cursor:pointer;text-decoration:none}
+button,.btn{display:inline-block;margin-top:16px;background:#c62828;color:#fff;border:0;padding:11px 18px;font-size:15px;border-radius:8px;cursor:pointer;text-decoration:none}
 .err{color:#c53030;font-weight:600}.muted{color:#4a5568;font-size:14px}</style></head><body><main>${inner}</main></body></html>`,
     {
       status,

@@ -40,7 +40,7 @@ const COMPANY_LABELS: Record<string, string> = {
 };
 const COMPANY_COLORS: Record<string, string> = {
   all: "#8892a4",
-  software: "#1c1d52",
+  software: "#c62828",
   academy: "#5fbb46",
   marketing: "#f0be43",
   entertainment: "#e05252",
@@ -281,7 +281,7 @@ function AddToolModal({ onClose, onAdded }: { onClose: () => void; onAdded: (t: 
 
         <div className="flex gap-3 pt-2">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold" style={{ background: "var(--surface-2)", color: "var(--text-muted)" }}>Cancel</button>
-          <button onClick={save} disabled={saving || !form.name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background: "#1c1d52", color: "white", opacity: saving ? 0.7 : 1 }}>
+          <button onClick={save} disabled={saving || !form.name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background: "#c62828", color: "white", opacity: saving ? 0.7 : 1 }}>
             {saving ? "Saving…" : "Add Tool"}
           </button>
         </div>
@@ -342,7 +342,7 @@ function StackTab({ initialTools }: { initialTools: Tool[] }) {
           <span className="text-xs font-medium" style={{ color: "var(--text-subtle)" }}>
             ${totalCost.toLocaleString()}/mo
           </span>
-          <button onClick={() => setShowAdd(true)} className="text-sm font-semibold px-4 py-2 rounded-xl" style={{ background: "#1c1d52", color: "white" }}>
+          <button onClick={() => setShowAdd(true)} className="text-sm font-semibold px-4 py-2 rounded-xl" style={{ background: "#c62828", color: "white" }}>
             + Add Tool
           </button>
         </div>
@@ -515,9 +515,9 @@ function IdeasTab({ initialIdeas }: { initialIdeas: Idea[] }) {
               onClick={() => setFilter(f.key)}
               className="text-xs px-3 py-1.5 rounded-full font-semibold transition-all"
               style={{
-                background: filter === f.key ? "#1c1d52" : "var(--surface)",
+                background: filter === f.key ? "#c62828" : "var(--surface)",
                 color: filter === f.key ? "white" : "var(--text-muted)",
-                border: `1px solid ${filter === f.key ? "#1c1d52" : "var(--border)"}`,
+                border: `1px solid ${filter === f.key ? "#c62828" : "var(--border)"}`,
               }}
             >
               {f.label}
@@ -633,7 +633,7 @@ export function CTOHub({
             onClick={() => setTab(t.key)}
             className="px-5 py-2 rounded-lg text-sm font-semibold transition-all"
             style={{
-              background: tab === t.key ? "#1c1d52" : "transparent",
+              background: tab === t.key ? "#c62828" : "transparent",
               color: tab === t.key ? "white" : "var(--text-muted)",
             }}
           >

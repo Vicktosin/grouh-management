@@ -29,7 +29,7 @@ const COMPANY_LABELS: Record<string,string> = {
   marketing:"Marketing Agency", entertainment:"Entertainment",
 };
 const COMPANY_COLORS: Record<string,string> = {
-  all:"#8892a4", software:"#1c1d52", academy:"#5fbb46",
+  all:"#8892a4", software:"#c62828", academy:"#5fbb46",
   marketing:"#f0be43", entertainment:"#e05252",
 };
 
@@ -124,7 +124,7 @@ function AddCampaignModal({
                   return (
                     <button key={ch.id} onClick={() => toggleChannel(ch.id)}
                       className="px-3 py-1 rounded-full text-xs font-semibold transition-all"
-                      style={{ background:sel?"#1c1d52":"var(--surface-2)", color:sel?"white":"var(--text-muted)", border:`1px solid ${sel?"#1c1d52":"var(--border)"}` }}>
+                      style={{ background:sel?"#c62828":"var(--surface-2)", color:sel?"white":"var(--text-muted)", border:`1px solid ${sel?"#c62828":"var(--border)"}` }}>
                       {ch.name}
                     </button>
                   );
@@ -136,7 +136,7 @@ function AddCampaignModal({
 
         <div className="flex gap-3 pt-2">
           <button onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-semibold" style={{ background:"var(--surface-2)", color:"var(--text-muted)" }}>Cancel</button>
-          <button onClick={save} disabled={saving||!form.name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#1c1d52", color:"white", opacity:saving?0.7:1 }}>
+          <button onClick={save} disabled={saving||!form.name.trim()} className="flex-1 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#c62828", color:"white", opacity:saving?0.7:1 }}>
             {saving?"Saving…":"Create Campaign"}
           </button>
         </div>
@@ -279,7 +279,7 @@ export function CampaignsClient({
           <h1 className="text-2xl font-bold" style={{ color:"var(--text)" }}>Marketing</h1>
           <p className="text-sm mt-1" style={{ color:"var(--text-muted)" }}>Campaign Hub — all active and planned initiatives.</p>
         </div>
-        <button onClick={() => setShowAdd(true)} className="px-5 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#1c1d52", color:"white" }}>
+        <button onClick={() => setShowAdd(true)} className="px-5 py-2.5 rounded-xl text-sm font-bold" style={{ background:"#c62828", color:"white" }}>
           + New Campaign
         </button>
       </div>
@@ -291,7 +291,7 @@ export function CampaignsClient({
         <button
           onClick={() => setFilter("all-status")}
           className="px-3 py-1.5 rounded-full text-xs font-semibold"
-          style={{ background:filter==="all-status"?"#1c1d52":"var(--surface)", color:filter==="all-status"?"white":"var(--text-muted)", border:`1px solid ${filter==="all-status"?"#1c1d52":"var(--border)"}` }}
+          style={{ background:filter==="all-status"?"#c62828":"var(--surface)", color:filter==="all-status"?"white":"var(--text-muted)", border:`1px solid ${filter==="all-status"?"#c62828":"var(--border)"}` }}
         >
           All ({campaigns.length})
         </button>

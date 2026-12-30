@@ -105,10 +105,10 @@ function RoleCard({
   tier: "top" | "mid" | "base";
 }) {
   const borderColor =
-    tier === "top" ? "#1c1d52" : tier === "mid" ? "var(--success)" : "var(--border)";
+    tier === "top" ? "#c62828" : tier === "mid" ? "var(--success)" : "var(--border)";
 
   const accentColor =
-    tier === "top" ? "#1c1d52" : tier === "mid" ? "var(--success)" : "var(--text-subtle)";
+    tier === "top" ? "#c62828" : tier === "mid" ? "var(--success)" : "var(--text-subtle)";
 
   return (
     <Link href={`/roles/${role.id}`}>
@@ -125,7 +125,7 @@ function RoleCard({
           <span
             className="text-xs font-bold px-2 py-0.5 rounded-full"
             style={{
-              background: tier === "top" ? "#1c1d5215" : tier === "mid" ? "var(--success-subtle)" : "var(--surface-2)",
+              background: tier === "top" ? "#c6282815" : tier === "mid" ? "var(--success-subtle)" : "var(--surface-2)",
               color: accentColor,
             }}
           >
